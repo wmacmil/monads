@@ -1,0 +1,99 @@
+cabal-version:      3.8
+name:               monads-playground
+version:            0.1.0.0
+synopsis:           Pedagogical playground for 10 monads and 10 comonads in Haskell
+description:
+  A self-contained learning library exploring 10 canonical monads and 10
+  canonical comonads, each with runnable examples, QuickCheck law tests,
+  and cross-references to category-theoretic foundations (operads, topoi,
+  dendroidal types, institutions).
+license:            MIT
+author:             wmacmil
+maintainer:         wmacmil
+build-type:         Simple
+extra-doc-files:    README.md
+
+common warnings
+  ghc-options:
+    -Wall -Wcompat -Widentities -Wincomplete-record-updates
+    -Wincomplete-uni-patterns -Wmissing-export-lists
+    -Wpartial-fields -Wredundant-constraints
+
+library
+  import:           warnings
+  hs-source-dirs:   src
+  exposed-modules:
+    Monads.Maybe
+    Monads.Either
+    Monads.List
+    Monads.Reader
+    Monads.Writer
+    Monads.State
+    Monads.IOMonad
+    Monads.Cont
+    Monads.ST
+    Monads.Free
+    Comonads.Identity
+    Comonads.Env
+    Comonads.Store
+    Comonads.Traced
+    Comonads.Stream
+    Comonads.ListZipper
+    Comonads.CofreeRose
+    Comonads.GameOfLife
+    Comonads.Rule110
+    Comonads.Coiter
+  build-depends:
+      base          >= 4.16 && < 5
+    , transformers  >= 0.5
+    , mtl           >= 2.2
+    , free          >= 5.1
+    , comonad       >= 5.0
+    , containers    >= 0.6
+  default-language: Haskell2010
+  default-extensions:
+    DeriveFunctor
+
+test-suite monads-tests
+  import:           warnings
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Main.hs
+  default-extensions:
+    ScopedTypeVariables
+  other-modules:
+    Monads.MaybeSpec
+    Monads.EitherSpec
+    Monads.ListSpec
+    Monads.ReaderSpec
+    Monads.WriterSpec
+    Monads.StateSpec
+    Monads.IOMonadSpec
+    Monads.ContSpec
+    Monads.STSpec
+    Monads.FreeSpec
+    Comonads.IdentitySpec
+    Comonads.EnvSpec
+    Comonads.StoreSpec
+    Comonads.TracedSpec
+    Comonads.StreamSpec
+    Comonads.ListZipperSpec
+    Comonads.CofreeRoseSpec
+    Comonads.GameOfLifeSpec
+    Comonads.Rule110Spec
+    Comonads.CoiterSpec
+  build-depends:
+      base              >= 4.16 && < 5
+    , monads-playground
+    , transformers      >= 0.5
+    , mtl               >= 2.2
+    , free              >= 5.1
+    , comonad           >= 5.0
+    , containers        >= 0.6
+    , tasty             >= 1.4
+    , tasty-hunit       >= 0.10
+    , tasty-quickcheck  >= 0.10
+    , QuickCheck        >= 2.14
+  default-language: Haskell2010
+  ghc-options:
+    -threaded -rtsopts -with-rtsopts=-N

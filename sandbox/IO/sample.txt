@@ -1,0 +1,5 @@
+Hello from the IO monad sandbox.
+This file is used by Monads.IOMonad examples and tests.
+Each line is a record.
+Line four.
+Line five.
